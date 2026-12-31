@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NexStore | Vikas Pandey Edition</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,12 +19,12 @@
             <h1 class="logo">VP<span>STORE</span></h1>
             <nav class="nav-links">
                 <a href="#home">Home</a>
-                <a href="#shop">Collection</a>
-                <a href="#trending">Trending</a>
+                <a href="#shop" data-view="All">Collection</a>
+                <a href="#shop" data-view="Trending">Trending</a>
             </nav>
             <div class="nav-btns">
-                <i class="fas fa-shopping-cart cart-icon"><span>2</span></i>
-                <button class="btn-glass">Sign In</button>
+                <button class="btn-glass" id="saved">Saved <span>0</span></button>
+                <button class="btn-glass" id="cart">Cart <span>0</span></button>
             </div>
         </div>
     </header>
@@ -37,8 +36,8 @@
                 <h1>Future of <span>Premium</span> Tech</h1>
                 <p>Experience minimalist design with maximum performance. Our latest collection is built for the visionaries.</p>
                 <div class="hero-actions">
-                    <a href="#shop" class="btn-primary">Explore Now</a>
-                    <a href="#" class="btn-secondary"><i class="fas fa-play"></i> Watch Intro</a>
+                    <a href="#shop" data-view="All" class="btn-primary">Explore Now</a>
+                    <a href="#shop" data-view="Trending" class="btn-secondary">Top rated ↗</a>
                 </div>
             </div>
         </section>
@@ -47,19 +46,23 @@
             <div class="glass-header">
                 <h2>Our Masterpieces</h2>
                 <div class="category-tabs">
-                    <span class="active">All</span>
-                    <span>Audio</span>
-                    <span>Wearables</span>
+                    <button data-view="All" aria-pressed="true">All</button>
+                    <button data-view="Audio" aria-pressed="false">Audio</button>
+                    <button data-view="Wearables" aria-pressed="false">Wearables</button>
+                    <button data-view="Computers" aria-pressed="false">Computers</button>
+                    <button data-view="Cameras" aria-pressed="false">Cameras</button>
+                    <button data-view="Trending" aria-pressed="false">Trending</button>
                 </div>
             </div>
 
+            <p id="empty" hidden>No saved items yet. Select the heart on a product to save it.</p>
             <div class="product-grid">
-                <div class="glass-card">
+                <div class="glass-card" data-type="Audio">
                     <div class="img-box">
                         <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Audio">
                         <div class="card-overlay">
-                            <button><i class="far fa-heart"></i></button>
-                            <button><i class="fas fa-plus"></i></button>
+                            <button>♡</button>
+                            <button>+</button>
                         </div>
                     </div>
                     <div class="card-info">
@@ -67,17 +70,17 @@
                         <p>High-Fidelity Audio</p>
                         <div class="price-box">
                             <span class="price">$349</span>
-                            <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                            <span class="rating">★ 4.9</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="glass-card">
+                <div class="glass-card" data-type="Wearables">
                     <div class="img-box">
                         <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
                         <div class="card-overlay">
-                            <button><i class="far fa-heart"></i></button>
-                            <button><i class="fas fa-plus"></i></button>
+                            <button>♡</button>
+                            <button>+</button>
                         </div>
                     </div>
                     <div class="card-info">
@@ -85,17 +88,17 @@
                         <p>Smart Wearable</p>
                         <div class="price-box">
                             <span class="price">$199</span>
-                            <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                            <span class="rating">★ 4.8</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="glass-card">
+                <div class="glass-card" data-type="Computers">
                     <div class="img-box">
                         <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" alt="Laptop">
                         <div class="card-overlay">
-                            <button><i class="far fa-heart"></i></button>
-                            <button><i class="fas fa-plus"></i></button>
+                            <button>♡</button>
+                            <button>+</button>
                         </div>
                     </div>
                     <div class="card-info">
@@ -103,17 +106,17 @@
                         <p>Next-Gen Computing</p>
                         <div class="price-box">
                             <span class="price">$1,499</span>
-                            <span class="rating"><i class="fas fa-star"></i> 5.0</span>
+                            <span class="rating">★ 5.0</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="glass-card">
+                <div class="glass-card" data-type="Cameras">
                     <div class="img-box">
                         <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500" alt="Camera">
                         <div class="card-overlay">
-                            <button><i class="far fa-heart"></i></button>
-                            <button><i class="fas fa-plus"></i></button>
+                            <button>♡</button>
+                            <button>+</button>
                         </div>
                     </div>
                     <div class="card-info">
@@ -121,7 +124,7 @@
                         <p>Professional Visuals</p>
                         <div class="price-box">
                             <span class="price">$899</span>
-                            <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                            <span class="rating">★ 4.7</span>
                         </div>
                     </div>
                 </div>
@@ -132,5 +135,15 @@
     <footer class="glass-footer">
         <p>© 2026 Developed with ❤️ by Vikas Pandey</p>
     </footer>
+    <dialog id="bag" aria-labelledby="cart-title">
+        <button id="close" aria-label="Close cart">×</button>
+        <h2 id="cart-title">Your cart</h2>
+        <div id="items"></div>
+        <strong id="total"></strong>
+        <p>Demo store · No payments or orders are processed.</p>
+        <button id="continue">Continue shopping</button>
+    </dialog>
+    <div id="feedback" role="status"></div>
+    <script src="shop.js"></script>
 </body>
 </html>

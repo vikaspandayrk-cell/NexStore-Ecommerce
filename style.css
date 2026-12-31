@@ -112,3 +112,33 @@ body {
     .hero h1 { font-size: 3rem; }
     .nav-links { display: none; }
 }
+:root{--primary:#9fa7ff}
+html{scroll-padding-top:105px}
+button{cursor:pointer;font:inherit;color:inherit}
+.glass-nav{background:#0d1329d9;top:10px}
+.glass-header,.category-tabs,.hero-actions,.nav-btns,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.glass-header{margin-bottom:1.6rem}
+.hero-actions{justify-content:center}
+.hero{height:auto;min-height:64vh;padding:70px 5%}
+.btn-primary,#continue{background:#5452cf}
+.btn-secondary{color:white;padding:12px 20px;text-decoration:none}
+.btn-glass,.category-tabs button,dialog button{background:#ffffff08;border:1px solid #ffffff40;border-radius:12px;padding:8px 12px;font-size:14px}
+.btn-glass span{color:#b7c4ff}
+.category-tabs button[aria-pressed=true],.category-tabs button:hover{background:#e6e9ff;color:#171839}
+.glass-card:focus-within .card-overlay,.card-overlay{bottom:14px}
+.card-overlay button{font:26px system-ui;box-shadow:0 3px 10px #14123524}
+.card-overlay button[aria-pressed=true]{color:#cf234a}
+.product-grid{grid-template-columns:repeat(auto-fit,minmax(min(246px,100%),1fr));gap:20px}
+.glass-card{max-width:440px}
+.shop-section{padding:42px 6%}
+dialog{width:min(92%,480px);margin:auto;padding:28px;background:#111832;color:white;border-radius:22px;border:1px solid #ffffff3d}
+dialog::backdrop{background:#0009;backdrop-filter:blur(6px)}
+dialog p,#empty{font-size:14px;color:#bec5e2;margin:15px 0}
+#close{float:right}
+#items{margin:22px 0}
+.line{padding:16px 0;border-bottom:1px solid #ffffff30}
+.line strong{flex:1;min-width:100px}
+.line span{white-space:nowrap}
+#feedback:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 22px;border-radius:18px;color:#15152b;background:#e8ebff;text-align:center;z-index:10}
+@media(max-width:600px){.glass-nav{margin:0 3%;padding:10px}.logo{font-size:17px}.btn-glass{padding:8px 9px;font-size:13px}.nav-btns{gap:6px}.hero h1{font-size:clamp(2.3rem,11vw,3rem)}.hero{min-height:56vh}.glass-header{align-items:start;flex-direction:column}.category-tabs{gap:7px}}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}}
